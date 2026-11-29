@@ -20,7 +20,7 @@ import { BotGuardClient } from "bgutils-js/botguard";
 import { WebPoMinter } from "bgutils-js/webpo";
 import { Agent } from "node:https";
 import { ProxyAgent } from "proxy-agent";
-import { JSDOM } from "jsdom";
+import { JSDOM } from "./jsdom-bundle.cjs";
 import type { Innertube, Context as InnertubeContext } from "youtubei.js";
 
 interface PotContext {
