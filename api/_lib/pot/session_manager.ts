@@ -21,8 +21,7 @@ import { WebPoMinter } from "bgutils-js/webpo";
 import { Agent } from "node:https";
 import { ProxyAgent } from "proxy-agent";
 import { JSDOM } from "jsdom";
-import { Innertube } from "youtubei.js";
-import type { Context as InnertubeContext } from "youtubei.js";
+import type { Innertube, Context as InnertubeContext } from "youtubei.js";
 
 interface PotContext {
     fetch: typeof fetch;
@@ -599,7 +598,12 @@ export class SessionManager {
             this.logger.warn(
                 "No content binding provided, generating visitor data via Innertube...",
             );
-            innertube = await Innertube.create({
+            // Dynamic import: youtubei.js uses `import ... with { type: 'json' }`,
+            // which older Node runtimes cannot parse. Loading it lazily keeps
+            // the normal path (content_binding always provided by our endpoint)
+            // free of that dependency at module init.
+            const { Innertube: InnertubeCtor } = await import("youtubei.js");
+            innertube = await InnertubeCtor.create({
                 retrieve_player: false,
                 fetch: bgFetch,
             });
