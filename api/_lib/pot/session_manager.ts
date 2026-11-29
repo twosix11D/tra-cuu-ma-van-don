@@ -215,7 +215,12 @@ export class SessionManager {
                 {
                     url: "https://www.youtube.com/",
                     referrer: "https://www.youtube.com/",
-                    resources: { userAgent: USER_AGENT },
+                    // Upstream passed { userAgent } inside `resources`, which
+                    // jsdom 27 rejects (resources must be a ResourceLoader).
+                    // The DOM here is a bare context for BotGuard; it loads no
+                    // subresources, so no `resources` option is needed — the
+                    // user agent belongs at the top level instead.
+                    userAgent: USER_AGENT,
                 },
             );
 
