@@ -87,3 +87,5 @@ của Vite không chạy được thư mục `api/`; muốn test cả API ở lo
   best-effort theo từng instance serverless (bản artifact lưu vào DB nên
   chặt hơn). Hành vi bề mặt không đổi: bị Shopee chặn thì ngừng gọi SPX
   một thời gian và báo số phút còn lại kèm link spx.vn/track.
+
+<!-- redeploy 2026-11-29 09:50: ap dung env var LOG_UPLOAD_KEY + GITHUB_LOG_TOKEN -->
