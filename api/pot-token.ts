@@ -65,7 +65,7 @@ export default async function handler(
   if (
     typeof contentBinding !== "string" ||
     contentBinding.length < 1 ||
-    contentBinding.length > 128
+    contentBinding.length > 1024
   ) {
     res.status(400).json({ error: "content_binding is required" });
     return;
