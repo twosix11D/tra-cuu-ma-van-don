@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
 <title>Bún Bài — Tiến Lên · Phỏm · Xì Dách</title>
 <style>
-  html,body{margin:0;padding:0;width:100%;height:100%;background:#123524;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#4a060d;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   #unity-container{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-  #unity-canvas{width:100%;height:100%;display:block;background:#123524}
-  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#f3e5c3;background:radial-gradient(circle at 50% 40%,#1d5c3a,#123524 70%);z-index:10;text-align:center;padding:24px;box-sizing:border-box}
+  #unity-canvas{width:100%;height:100%;display:block;background:#4a060d}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#f3e5c3;background:radial-gradient(circle at 50% 40%,#8c1420,#4a060d 70%);z-index:10;text-align:center;padding:24px;box-sizing:border-box}
   #loading h1{margin:0;font-size:34px;letter-spacing:1px;color:#e8c877}
   #loading p{margin:0;font-size:16px;opacity:.9}
   #bar-wrap{width:min(420px,80vw);height:14px;border:2px solid #e8c877;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.35)}
   #bar{height:100%;width:0%;background:linear-gradient(90deg,#e8c877,#fff0c0);transition:width .2s}
   #status{font-size:14px;min-height:20px}
-  #fullscreen{position:fixed;right:12px;bottom:12px;z-index:20;background:rgba(18,53,36,.85);color:#f3e5c3;border:1px solid #e8c877;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;display:none}
+  #fullscreen{position:fixed;right:12px;bottom:12px;z-index:20;background:rgba(74,6,13,.88);color:#f3e5c3;border:1px solid #e8c877;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;display:none}
 </style>
 </head>
 <body>
@@ -62,9 +62,9 @@
     try{
       if(!('DecompressionStream' in window)) throw new Error('Trình duyệt quá cũ, Long cập nhật Chrome/Safari mới rồi mở lại nhé.');
       setProgress(0.05,'Đang tải dữ liệu game…');
-      var dataUrl=await fetchGzBlobUrl('Build/WebGL.data.gz.b64',53,'application/octet-stream');
+      var dataUrl=await fetchGzBlobUrl('Build/WebGL.data.gz.b64',74,'application/octet-stream');
       setProgress(0.35,'Đang tải mã game…');
-      var codeUrl=await fetchGzBlobUrl('Build/WebGL.wasm.gz.b64',63,'application/wasm');
+      var codeUrl=await fetchGzBlobUrl('Build/WebGL.wasm.gz.b64',62,'application/wasm');
       var frameworkText=await fetchPartsText('Build/WebGL.framework.js',5);
       var frameworkUrl=URL.createObjectURL(new Blob([frameworkText],{type:'text/javascript'}));
       setProgress(0.6,'Đang khởi động Unity…');
